@@ -5,7 +5,7 @@
 
 > **EN** — Real-time shared cart with automatic bill splitting. Built with Next.js 15 (App Router), TanStack Query, Server-Sent Events, optimistic updates with rollback, and a Playwright multi-context E2E suite that simulates two users on one machine.
 
->**Demo**: `[https://order-together-xxxx.onrender.com](https://order-together-ll2p.onrender.com/)`
+>**Demo**: `https://order-together-ll2p.onrender.com/`
 
 >**검증**: 단위·컴포넌트 테스트 23개 · E2E 5개 · `next build` 통과
 
