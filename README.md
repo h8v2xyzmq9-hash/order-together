@@ -8,9 +8,9 @@
 
 > **EN** — Real-time shared cart with automatic bill splitting. Built with Next.js 15 (App Router), TanStack Query, Server-Sent Events, optimistic updates with rollback, and a Playwright multi-context E2E suite that simulates two users on one machine.
 
->**Demo**: `https://order-together-ll2p.onrender.com/`
-
->**검증**: 단위·컴포넌트 테스트 23개 · E2E 5개 · `next build` 통과
+**Demo**: https://order-together-ll2p.onrender.com *(Render 무료 플랜 — 15분 유휴 시 잠들어 첫 접속이 30~50초 걸릴 수 있습니다)*
+**Repo**: https://github.com/h8v2xyzmq9-hash/order-together
+**검증**: 단위·컴포넌트 테스트 23개 · E2E 5개 · `next build` 통과
 
 | 핵심 기능 | 보여주는 역량 |
 |---|---|
@@ -209,8 +209,23 @@ TanStack Query의 기본 `networkMode: "online"`은 오프라인이면 요청을
 
 ### 5-11. 기타 환경 이슈
 - PowerShell 5.x는 `&&` 미지원 → 명령을 한 줄씩 실행하거나 `;` 사용
-- `next@15.1.6` 보안 취약점 경고 → `npm install next@15.1`로 패치 버전 적용
+- `next@15.1.6` 보안 취약점 경고 → `npm install next@15.1`로 패치 버전 적용 (`audit fix --force`는 메이저 버전을 강제로 올리므로 사용하지 않음)
 - `(err as { code: string })` 캐스팅이 TS2352로 거부 → `{ code?: unknown }`로 캐스팅 후 `typeof`로 좁히기
+
+### 5-12. `git push` 거부 (fetch first)
+- 원인: GitHub 웹 편집기로 README를 직접 수정해 원격에 로컬이 모르는 커밋이 생김
+- 해결: `git pull --rebase origin main` 후 push
+- 배운 점: 파일은 **한 곳(로컬)에서만** 수정하고 항상 커밋 → push 흐름을 지킨다
+
+### 5-13. rebase 충돌 + detached HEAD
+- 문제: README를 양쪽에서 수정해 충돌, 커밋 메시지 편집기를 기다리던 터미널이 닫혀 rebase가 중간에 멈춤
+- 해결: `git checkout --theirs README.md` → `git add README.md` → `GIT_EDITOR=true git rebase --continue` → `git push`
+- 배운 점: **rebase 중에는 `--theirs`가 내 커밋**, `--ours`가 원격 (merge와 반대). Git이 원격 위에 서서 내 커밋을 "손님"으로 얹기 때문
+
+### 5-14. Vercel에 배포할 수 없음
+- 원인: 서버리스는 요청마다 다른 인스턴스가 응답해 인메모리 스토어가 유지되지 않고, 함수 실행 시간 제한으로 SSE 장기 연결이 끊김
+- 해결: 프로세스가 유지되는 **Render Web Service(Node, Free)** 에 배포. Build `npm install && npm run build`, Start `npm start`, Region Singapore
+- 배운 점: 배포 환경은 앱 특성(상태 보유 여부, 장기 연결 여부)으로 결정한다. PaaS vs FaaS
 
 ---
 
@@ -229,7 +244,7 @@ TanStack Query의 기본 `networkMode: "online"`은 오프라인이면 요청을
 
 ## 7. 알려진 한계 / 다음 단계
 - 익명 세션: 브라우저 저장소 = 사용자. 같은 사람이 PC·폰으로 들어오면 2명으로 보임 → OAuth(카카오 로그인)로 memberId를 계정에 묶기
-- 인메모리 스토어: 서버 재시작 시 소멸. Render 무료 플랜은 15분 유휴 시 잠들며 초기화됨 → Redis pub/sub로 교체하면 서버리스·수평 확장 가능
+- 인메모리 스토어: 서버 재시작 시 소멸. Render 무료 플랜은 15분 유휴 시 잠들며(첫 접속 30~50초 지연) 깨어날 때 초기화됨 → Redis pub/sub로 교체하면 서버리스·수평 확장 가능
 - [ ] 낙관적 항목이 다른 사람의 스냅샷에 잠깐 가려지는 깜빡임 → pending 항목을 스냅샷에 재병합
 - [ ] 방 만료(TTL)·멤버 퇴장 처리
 - [ ] 메뉴 옵션(사이즈·토핑), 실제 식당 API 연동 (기존 '예산별 배달 가게' 프로젝트와 통합)
