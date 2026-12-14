@@ -108,7 +108,7 @@ e2e/realtime.spec.ts           Playwright 2인 시나리오 ★
 
 ---
 
-## 4. 의사결정 기록 (ADR) — 면접관이 꼭 묻는 것들
+## 4. 의사결정 기록 (ADR) 
 
 ### 4-1. WebSocket 대신 SSE
 - 이 앱의 실시간 데이터는 서버→클라이언트 한 방향뿐. 쓰기는 REST로 충분.
@@ -156,6 +156,8 @@ e2e/realtime.spec.ts           Playwright 2인 시나리오 ★
 | 예산 URL 상태 | `?budget=5000` 으로 접속 | 초과 메뉴 `aria-disabled`, 남은 예산 문구 |
 | 구독 누수 | `store.listenerCount()` + React StrictMode | 언마운트 시 리스너 0 |
 
+
+
 ### 겪었던 문제와 해결
 1. **HMR 때마다 방이 사라짐** — 개발 서버가 모듈을 다시 로드하며 스토어가 새로 생성됨 → `globalThis` 싱글턴 (`lib/server/instance.ts`)
 2. **Hydration mismatch 경고** — Zustand persist가 SSR 시점엔 localStorage를 못 읽음 → `skipHydration: true` + 마운트 후 `rehydrate()` (`lib/hooks/useMe.ts`)
@@ -165,7 +167,7 @@ e2e/realtime.spec.ts           Playwright 2인 시나리오 ★
 
 ---
 
-## 6. 알려진 한계 / 다음 단계
+## 6.한계 / 다음 단계
 - [ ] 영속 저장소(Redis pub/sub)로 교체 → 서버리스 배포 가능
 - [ ] 낙관적 항목이 다른 사람의 스냅샷에 잠깐 가려지는 깜빡임 → pending 항목을 스냅샷에 재병합
 - [ ] 방 만료(TTL)·멤버 퇴장 처리
