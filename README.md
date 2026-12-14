@@ -1,3 +1,6 @@
+<img width="648" height="683" alt="제목 없음" src="https://github.com/user-attachments/assets/21ef463b-f9e1-4ccc-a9ae-6a02592b6759" />
+
+
 # 같이 시켜먹기 (Order Together)
 
 > 링크 하나로 친구들을 초대 → 각자 메뉴를 담으면 **모두의 화면에 즉시 반영** → 결제 시 **자동 더치페이**.
